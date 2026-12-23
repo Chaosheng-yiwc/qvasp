@@ -301,10 +301,10 @@ or to upgrade while pointing at an existing PAW library:
 The updater needs network access to SourceForge (``best_release.json`` and
 the tarball).  On a machine without direct access, download the release
 tarball elsewhere and pass it as a local file:
-``qvasp -update --url qvasp-v3.02.tar.gz``.  In an installation whose binary
-does not yet know ``-update``, run ``./update.sh`` from the installation
-directory instead; the two are equivalent.  The command also appears in
-``qvasp -help`` as ``qvasp -update  Online upgrade (latest release)``.
+``qvasp -update --url qvasp-v3.02.tar.gz``.  The same updater can also be
+invoked directly as ``./update.sh`` from the installation directory.  The
+command appears in ``qvasp -help`` as
+``qvasp -update  Online upgrade (latest release)``.
 
 
 Upgrading from v2.x
