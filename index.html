@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overview &mdash; qvasp 3.01 documentation</title>
+  <title>Overview &mdash; qvasp 3.02 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=92bbd0f5" />
@@ -15,7 +15,7 @@
     <link rel="canonical" href="https://qvasp.com/index.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=8d51b5ff"></script>
+      <script src="_static/documentation_options.js?v=baa93f95"></script>
       <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -85,8 +85,8 @@
 <p>qvasp aims at providing a powerful and user-friendly interface to perform high throughput analysis of various material properties from the raw calculated data using the widely-used VASP code. The program can also construct various materials models.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&gt; qvasp -help
 +=================================================================================================+
-|                              qvasp usage v3.01  (Author: Wencai Yi)                             |
-|                      magnetic suite / optics / surfaces / freqfix  2026-11-23                   |
+|                              qvasp usage v3.02  (Author: Wencai Yi)                             |
+|                      magnetic suite / optics / surfaces / freqfix  2026-12-07                   |
 +=============== INCAR templates ================+=============== INCAR templates ================+
 | qvasp -relax  For structure optimization cal.  | qvasp -md  For molecular dynamics cal.         |
 | qvasp -scf  For self-consistent cal.           | qvasp -elastic  For elastic constants cal.     |
@@ -134,6 +134,7 @@
 | qvasp -wfn  WAVECAR -&gt; WFN_REAL/IMAG.vasp      | qvasp -showstatus  Show the job queue status   |
 +=================== Surfaces ===================+ qvasp -clean  Clean output files               |
 | qvasp -esurf  Surface energy from slabs        | qvasp -help  Show the help document            |
+| qvasp -update  Online upgrade (latest release) | qvasp -upgrade  Alias of -update               |
 +====================================== Customizable Tools =======================================+
 | qvasp -vaspkit                    Call VASPKIT,ref:Comput. Phys. Commun., 2021, 267: 108033     |
 | qvasp -atomkit                    Call atomkit, ref:https://vaspkit.com/atomkit.html            |
@@ -161,6 +162,7 @@
 <li class="toctree-l2"><a class="reference internal" href="Installation.html#download">Download</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Installation.html#id1">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Installation.html#test-your-installation">Test your installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Installation.html#online-upgrade-v3-02">Online upgrade (v3.02+)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Installation.html#upgrading-from-v2-x">Upgrading from v2.x</a></li>
 </ul>
 </li>
@@ -201,6 +203,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Release%20Notes.html">Release Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Release%20Notes.html#version-3-02-2026-12-07">Version 3.02 (2026.12.07)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Release%20Notes.html#version-3-01-2026-11-23">Version 3.01 (2026.11.23)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Release%20Notes.html#version-3-0-2026-10-27">Version 3.0 (2026.10.27)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Release%20Notes.html#version-2-25-2025-06-12">Version 2.25 (2025.06.12)</a></li>

@@ -1,6 +1,30 @@
 Release Notes
 ========================
 
+Version 3.02 (2026.12.07)
+----------------------------
+ * 2026.12.23 Add **qvasp -update** (alias ``-upgrade``) and ``update.sh``:
+   one-command online upgrade from SourceForge.  It reads the latest release
+   from ``best_release.json``, verifies the MD5 / SHA-256 checksum, backs up
+   the replaced files and rolls back automatically if the new binary fails to
+   run.  ``USERDefine/`` is kept and an existing POTCAR library is linked
+   automatically.  Options: ``--check``, ``--force``, ``--url URL``,
+   ``--potcar-from DIR``, ``--no-profile``.  See :doc:`Installation`.
+ * 2026.12.23 Fix **-kline / -khse** k-points for rotated cells, supercells,
+   sheared bases and 2D nets: the integer cell matrix S is recovered from the
+   metric (``k_user = S k_std``), with the old Cartesian transform as a
+   fallback; the 2D hex CRECT misclassification and digit labels (A1, X1) are
+   fixed as well, also for -kphonon / -phonon.  Example inputs and outputs
+   are unchanged.
+ * 2026.12.23 Fix **-findcell** (prim / conv): standardized atoms are
+   reordered by species before writing (a GeP3 conventional cell had
+   scrambled Ge/P labels).
+ * 2026.12.07 **-teprop**: analytic-diagonal fast path; LSORBIT spinor
+   occupation and DOS spin factor; time-reversal folding separated from spin
+   degeneracy; ISPIN preserved for VASP 6 band rows; Tikhonov cos/sin weights
+   fixed.  SnSe 16x24x24: 39.63 s instead of >2 h; SOC gap 0.508432 eV,
+   ZT_max = 0.2990.  No change to -magm, -freqfix, -raman or -ir.
+
 Version 3.01 (2026.11.23)
 ----------------------------
 This release is the outcome of an independent pre-release test: every one of the
@@ -219,5 +243,4 @@ Version 1.0 (2017.08.30)
 
 Version 0.0 (2014.05.06)
 ---------------------------
-
 

@@ -39,14 +39,15 @@ Download
 -----------------------------------------------
 Download the installation package from SourceForge
 `qvasp package <https://sourceforge.net/projects/qvasp>`_ .  At the release page
-you find a compressed tarball (``tar zxvf qvasp-v3.01.tar.gz``) containing:
+you find a compressed tarball (``tar zxvf qvasp-v3.02.tar.gz``) containing:
 
 .. code-block:: none
 
-    qvasp-v3.01
+    qvasp-v3.02
     |---qvasp                  the single executable
     |---install.sh
     |---uninstall.sh
+    |---update.sh              online updater (qvasp -update)
     |---Makefile
     |---src/                   Fortran sources
     |---build/                 object files
@@ -67,8 +68,8 @@ Installation
 
 .. code-block:: none
 
-    > tar -zxvf qvasp-v3.01.tar.gz
-    > cd qvasp-v3.01
+    > tar -zxvf qvasp-v3.02.tar.gz
+    > cd qvasp-v3.02
 
 .. Note::
    Do not unpack the archive on Windows and copy the result over: the
@@ -225,8 +226,8 @@ prints the command table.  The banner tells you which version you are running:
 .. code-block:: none
 
     +=================================================================================================+
-    |                              qvasp usage v3.01  (Author: Wencai Yi)                             |
-    |                      magnetic suite / optics / surfaces / freqfix  2026-11-23                   |
+    |                              qvasp usage v3.02  (Author: Wencai Yi)                             |
+    |                      magnetic suite / optics / surfaces / freqfix  2026-12-07                   |
     +=============== INCAR templates ================+=============== INCAR templates ================+
     ...
 
@@ -244,10 +245,72 @@ part of the installation (structure reading, template lookup, POTCAR lookup,
 scheduler script).
 
 
+Online upgrade (v3.02+)
+-----------------------
+Since v3.02 the program can update itself in place with one command:
+
+.. code-block:: none
+
+    > qvasp -update
+
+``qvasp -update`` (alias ``qvasp -upgrade``) asks SourceForge for the latest
+release, downloads the tarball and verifies its MD5 / SHA-256 checksums.  It
+then backs up the current program files and replaces them with the new
+release.  ``USERDefine/`` is never overwritten, so the INCAR templates, job
+scripts and user-defined tools you have customised stay as they are; only
+files missing there are seeded from the release.  PAW potentials are never
+downloaded: an existing library is linked automatically, or can be given
+explicitly with ``--potcar-from``.
+
+Before replacing anything the updater makes a backup in
+``.update-backup-<oldver>-<date>/`` inside the installation directory.  After
+the new files are in place it runs ``qvasp -help`` as a smoke test; if that
+fails the previous version is restored automatically.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Option
+     - Meaning
+   * - ``--check``
+     - show the installed and the latest online version, change nothing
+   * - ``--force``
+     - reinstall the online release even when the version is the same
+   * - ``--url URL``
+     - download from another URL or a local tarball instead of SourceForge
+   * - ``--potcar-from DIR``
+     - link the PAW library from DIR (``USERDefine/POTCAR`` or its parent)
+   * - ``--no-profile``
+     - do not add the installation directory to ``PATH`` in ``~/.bashrc``
+   * - ``-h``, ``--help``
+     - show the updater's help
+
+For example, to only check whether a newer release exists:
+
+.. code-block:: none
+
+    > qvasp -update --check
+
+or to upgrade while pointing at an existing PAW library:
+
+.. code-block:: none
+
+    > qvasp -update --potcar-from /opt/qvasp/USERDefine/POTCAR
+
+The updater needs network access to SourceForge (``best_release.json`` and
+the tarball).  On a machine without direct access, download the release
+tarball elsewhere and pass it as a local file:
+``qvasp -update --url qvasp-v3.02.tar.gz``.  In an installation whose binary
+does not yet know ``-update``, run ``./update.sh`` from the installation
+directory instead; the two are equivalent.  The command also appears in
+``qvasp -help`` as ``qvasp -update  Online upgrade (latest release)``.
+
+
 Upgrading from v2.x
 -------------------
 The directory layout changed, so an in-place upgrade is not supported; install
-v3.01 beside the old version, test it, and remove the old one afterwards.
+v3.02 beside the old version, test it, and remove the old one afterwards.
 
 * ``exefile/`` is gone.  ``INCAR``, ``POTCAR``, ``TooLs`` and ``showstatus``
   now live under ``USERDefine/``.

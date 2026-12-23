@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Release Notes &mdash; qvasp 3.01 documentation</title>
+  <title>Release Notes &mdash; qvasp 3.02 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=92bbd0f5" />
@@ -15,7 +15,7 @@
     <link rel="canonical" href="https://qvasp.com/Release Notes.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=8d51b5ff"></script>
+      <script src="_static/documentation_options.js?v=baa93f95"></script>
       <script src="_static/doctools.js?v=9a2dae69"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -52,6 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Tutorials.html">Tutorials</a></li>
 <li class="toctree-l1"><a class="reference internal" href="DSH%20Plugin.html">Using qvasp inside DeepSeek Harness</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Release Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-3-02-2026-12-07">Version 3.02 (2026.12.07)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#version-3-01-2026-11-23">Version 3.01 (2026.11.23)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#version-3-0-2026-10-27">Version 3.0 (2026.10.27)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#version-2-25-2025-06-12">Version 2.25 (2025.06.12)</a></li>
@@ -95,6 +96,34 @@
              
   <section id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
+<section id="version-3-02-2026-12-07">
+<h2>Version 3.02 (2026.12.07)<a class="headerlink" href="#version-3-02-2026-12-07" title="Link to this heading"></a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p>2026.12.23 Add <strong>qvasp -update</strong> (alias <code class="docutils literal notranslate"><span class="pre">-upgrade</span></code>) and <code class="docutils literal notranslate"><span class="pre">update.sh</span></code>:
+one-command online upgrade from SourceForge.  It reads the latest release
+from <code class="docutils literal notranslate"><span class="pre">best_release.json</span></code>, verifies the MD5 / SHA-256 checksum, backs up
+the replaced files and rolls back automatically if the new binary fails to
+run.  <code class="docutils literal notranslate"><span class="pre">USERDefine/</span></code> is kept and an existing POTCAR library is linked
+automatically.  Options: <code class="docutils literal notranslate"><span class="pre">--check</span></code>, <code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">--url</span> <span class="pre">URL</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--potcar-from</span> <span class="pre">DIR</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-profile</span></code>.  See <a class="reference internal" href="Installation.html"><span class="doc">Installation</span></a>.</p></li>
+<li><p>2026.12.23 Fix <strong>-kline / -khse</strong> k-points for rotated cells, supercells,
+sheared bases and 2D nets: the integer cell matrix S is recovered from the
+metric (<code class="docutils literal notranslate"><span class="pre">k_user</span> <span class="pre">=</span> <span class="pre">S</span> <span class="pre">k_std</span></code>), with the old Cartesian transform as a
+fallback; the 2D hex CRECT misclassification and digit labels (A1, X1) are
+fixed as well, also for -kphonon / -phonon.  Example inputs and outputs
+are unchanged.</p></li>
+<li><p>2026.12.23 Fix <strong>-findcell</strong> (prim / conv): standardized atoms are
+reordered by species before writing (a GeP3 conventional cell had
+scrambled Ge/P labels).</p></li>
+<li><p>2026.12.07 <strong>-teprop</strong>: analytic-diagonal fast path; LSORBIT spinor
+occupation and DOS spin factor; time-reversal folding separated from spin
+degeneracy; ISPIN preserved for VASP 6 band rows; Tikhonov cos/sin weights
+fixed.  SnSe 16x24x24: 39.63 s instead of &gt;2 h; SOC gap 0.508432 eV,
+ZT_max = 0.2990.  No change to -magm, -freqfix, -raman or -ir.</p></li>
+</ul>
+</div></blockquote>
+</section>
 <section id="version-3-01-2026-11-23">
 <h2>Version 3.01 (2026.11.23)<a class="headerlink" href="#version-3-01-2026-11-23" title="Link to this heading"></a></h2>
 <p>This release is the outcome of an independent pre-release test: every one of the

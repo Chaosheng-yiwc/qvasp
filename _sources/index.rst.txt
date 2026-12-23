@@ -11,8 +11,8 @@ qvasp aims at providing a powerful and user-friendly interface to perform high t
 
     > qvasp -help
     +=================================================================================================+
-    |                              qvasp usage v3.01  (Author: Wencai Yi)                             |
-    |                      magnetic suite / optics / surfaces / freqfix  2026-11-23                   |
+    |                              qvasp usage v3.02  (Author: Wencai Yi)                             |
+    |                      magnetic suite / optics / surfaces / freqfix  2026-12-07                   |
     +=============== INCAR templates ================+=============== INCAR templates ================+
     | qvasp -relax  For structure optimization cal.  | qvasp -md  For molecular dynamics cal.         |
     | qvasp -scf  For self-consistent cal.           | qvasp -elastic  For elastic constants cal.     |
@@ -60,6 +60,7 @@ qvasp aims at providing a powerful and user-friendly interface to perform high t
     | qvasp -wfn  WAVECAR -> WFN_REAL/IMAG.vasp      | qvasp -showstatus  Show the job queue status   |
     +=================== Surfaces ===================+ qvasp -clean  Clean output files               |
     | qvasp -esurf  Surface energy from slabs        | qvasp -help  Show the help document            |
+    | qvasp -update  Online upgrade (latest release) | qvasp -upgrade  Alias of -update               |
     +====================================== Customizable Tools =======================================+
     | qvasp -vaspkit                    Call VASPKIT,ref:Comput. Phys. Commun., 2021, 267: 108033     |
     | qvasp -atomkit                    Call atomkit, ref:https://vaspkit.com/atomkit.html            |
